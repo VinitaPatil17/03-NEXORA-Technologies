@@ -1,0 +1,507 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   NEXORA Technologies — Global Design Foundation (Tailwind CSS v4)
+   ========================================================================== */
+
+@theme {
+  /* Brand & Surface Palette */
+  --color-midnight: #090D18;
+  --color-indigo-deep: #171F38;
+  --color-indigo-elevated: #1F2A4A;
+  --color-violet-electric: #6655FF;
+  --color-violet-bright: #8174FF;
+  --color-cyan-neon: #38D9FF;
+  --color-cyan-soft: #7BE6FF;
+
+  /* Text Palette */
+  --color-crisp-white: #F8FAFF;
+  --color-slate-blue: #9AA8C7;
+  --color-slate-muted: #6E7C9E;
+
+  /* Typography Families */
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion & Easings */
+  --ease-nexora: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-gradient-shift: nexora-gradient-shift 14s ease-in-out infinite;
+  --animate-ambient-drift: nexora-ambient-drift 28s ease-in-out infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   1. Global CSS Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette */
+  --nexora-bg-primary: #090D18;
+  --nexora-bg-secondary: #171F38;
+  --nexora-bg-elevated: #1F2A4A;
+  --nexora-surface-glass: rgba(23, 31, 56, 0.56);
+  --nexora-surface-glass-strong: rgba(23, 31, 56, 0.8);
+
+  --nexora-accent-primary: #6655FF;
+  --nexora-accent-primary-hover: #7A6BFF;
+  --nexora-accent-primary-soft: rgba(102, 85, 255, 0.16);
+  --nexora-accent-secondary: #38D9FF;
+  --nexora-accent-secondary-soft: rgba(56, 217, 255, 0.14);
+
+  --nexora-text-primary: #F8FAFF;
+  --nexora-text-secondary: #9AA8C7;
+  --nexora-text-muted: #6E7C9E;
+
+  --nexora-border-subtle: rgba(154, 168, 199, 0.14);
+  --nexora-border-strong: rgba(154, 168, 199, 0.28);
+  --nexora-border-accent: rgba(102, 85, 255, 0.45);
+
+  --nexora-glow-violet: rgba(102, 85, 255, 0.34);
+  --nexora-glow-cyan: rgba(56, 217, 255, 0.26);
+
+  /* Typography Scale & Rhythm */
+  --nexora-font-display: var(--font-display);
+  --nexora-font-sans: var(--font-sans);
+  --nexora-font-mono: var(--font-mono);
+
+  --nexora-text-xs: 0.75rem;
+  --nexora-text-sm: 0.875rem;
+  --nexora-text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.0625rem);
+  --nexora-text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --nexora-text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --nexora-text-2xl: clamp(1.625rem, 1.35rem + 1.3vw, 2.35rem);
+  --nexora-text-3xl: clamp(2rem, 1.55rem + 2.2vw, 3.25rem);
+  --nexora-text-display: clamp(2.5rem, 1.8rem + 3.6vw, 4.75rem);
+
+  --nexora-leading-tight: 1.08;
+  --nexora-leading-snug: 1.25;
+  --nexora-leading-normal: 1.65;
+  --nexora-tracking-tight: -0.03em;
+  --nexora-tracking-normal: -0.01em;
+  --nexora-tracking-wide: 0.08em;
+
+  /* Spacing & Radii */
+  --nexora-container-max: 80rem;
+  --nexora-gutter: clamp(1.25rem, 4vw, 3rem);
+  --nexora-section-y: clamp(4rem, 8vw, 7.5rem);
+  --nexora-card-padding: clamp(1.25rem, 2.5vw, 2rem);
+
+  --nexora-radius-sm: 0.5rem;
+  --nexora-radius-md: 0.875rem;
+  --nexora-radius-lg: 1.25rem;
+  --nexora-radius-xl: 1.75rem;
+  --nexora-radius-pill: 9999px;
+
+  /* Transitions */
+  --nexora-transition-fast: 150ms var(--ease-smooth);
+  --nexora-transition-base: 260ms var(--ease-nexora);
+  --nexora-transition-slow: 480ms var(--ease-nexora);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Defaults, Box-Sizing, Body, Scrolling, Selection & Focus
+   -------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    color-scheme: dark;
+    background-color: var(--nexora-bg-primary);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background-color: var(--nexora-bg-primary);
+    color: var(--nexora-text-primary);
+    font-family: var(--nexora-font-sans);
+    font-size: var(--nexora-text-base);
+    line-height: var(--nexora-leading-normal);
+    letter-spacing: var(--nexora-tracking-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle, non-flashing animated ambient atmospheric background */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform;
+  }
+
+  body::before {
+    background:
+      radial-gradient(
+        46% 42% at 22% 18%,
+        rgba(102, 85, 255, 0.14) 0%,
+        rgba(102, 85, 255, 0.04) 48%,
+        transparent 78%
+      ),
+      radial-gradient(
+        40% 38% at 78% 76%,
+        rgba(56, 217, 255, 0.1) 0%,
+        rgba(56, 217, 255, 0.03) 45%,
+        transparent 76%
+      );
+    animation: nexora-ambient-drift 28s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    background:
+      radial-gradient(
+        55% 50% at 52% 45%,
+        rgba(23, 31, 56, 0.42) 0%,
+        rgba(9, 13, 24, 0) 75%
+      );
+    animation: nexora-ambient-counter-drift 34s ease-in-out infinite alternate;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--nexora-font-display);
+    font-weight: 700;
+    color: var(--nexora-text-primary);
+    line-height: var(--nexora-leading-tight);
+    letter-spacing: var(--nexora-tracking-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--nexora-text-display);
+  }
+
+  h2 {
+    font-size: var(--nexora-text-3xl);
+  }
+
+  h3 {
+    font-size: var(--nexora-text-2xl);
+    line-height: var(--nexora-leading-snug);
+  }
+
+  h4 {
+    font-size: var(--nexora-text-xl);
+    line-height: var(--nexora-leading-snug);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    transition:
+      color var(--nexora-transition-fast),
+      background-color var(--nexora-transition-fast),
+      border-color var(--nexora-transition-fast),
+      box-shadow var(--nexora-transition-base),
+      transform var(--nexora-transition-base);
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--nexora-accent-secondary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(56, 217, 255, 0.18);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: rgba(102, 85, 255, 0.42);
+    color: #FFFFFF;
+    text-shadow: 0 0 10px rgba(56, 217, 255, 0.35);
+  }
+
+  ::-moz-selection {
+    background-color: rgba(102, 85, 255, 0.42);
+    color: #FFFFFF;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Custom Scrollbar Styling
+   -------------------------------------------------------------------------- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(102, 85, 255, 0.5) var(--nexora-bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nexora-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(102, 85, 255, 0.65), rgba(56, 217, 255, 0.45));
+  border-radius: var(--nexora-radius-pill);
+  border: 2px solid var(--nexora-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(102, 85, 255, 0.9), rgba(56, 217, 255, 0.78));
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--nexora-bg-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Reusable Tailwind v4 Utilities
+   -------------------------------------------------------------------------- */
+
+/* Gradient Text */
+@utility text-gradient {
+  background-image: linear-gradient(115deg, #F8FAFF 10%, #A9A2FF 52%, #38D9FF 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-accent {
+  background-image: linear-gradient(110deg, #6655FF 0%, #38D9FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-subtle {
+  background-image: linear-gradient(180deg, #F8FAFF 25%, #9AA8C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-sweep {
+  background-image: linear-gradient(
+    105deg,
+    #6655FF 0%,
+    #7D6FFF 25%,
+    #38D9FF 45%,
+    #D6F8FF 52%,
+    #38D9FF 60%,
+    #6655FF 85%,
+    #38D9FF 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nexora-gradient-shift 7.5s ease-in-out infinite;
+}
+
+/* Subtle Glow Effects */
+@utility glow-violet {
+  box-shadow:
+    0 0 28px -6px rgba(102, 85, 255, 0.42),
+    0 12px 32px -12px rgba(9, 13, 24, 0.85);
+}
+
+@utility glow-cyan {
+  box-shadow:
+    0 0 28px -6px rgba(56, 217, 255, 0.34),
+    0 12px 32px -12px rgba(9, 13, 24, 0.85);
+}
+
+@utility glow-dual {
+  box-shadow:
+    -8px 0 30px -10px rgba(102, 85, 255, 0.36),
+    8px 0 30px -10px rgba(56, 217, 255, 0.28),
+    0 16px 40px -16px rgba(9, 13, 24, 0.9);
+}
+
+@utility glow-border {
+  border: 1px solid rgba(102, 85, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 250, 255, 0.08),
+    0 0 24px -8px rgba(56, 217, 255, 0.22);
+}
+
+@utility text-glow-violet {
+  text-shadow: 0 0 24px rgba(102, 85, 255, 0.45);
+}
+
+@utility text-glow-cyan {
+  text-shadow: 0 0 24px rgba(56, 217, 255, 0.38);
+}
+
+/* Glass Surfaces */
+@utility glass-surface {
+  background-color: var(--nexora-surface-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--nexora-border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 250, 255, 0.07),
+    0 14px 36px -18px rgba(0, 0, 0, 0.65);
+}
+
+@utility glass-elevated {
+  background-color: var(--nexora-surface-glass-strong);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--nexora-border-strong);
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 250, 255, 0.1),
+    0 20px 48px -20px rgba(0, 0, 0, 0.78);
+}
+
+@utility glass-pill {
+  background-color: rgba(23, 31, 56, 0.66);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(154, 168, 199, 0.2);
+  border-radius: var(--nexora-radius-pill);
+}
+
+/* Animated Gradient Backgrounds & Architectural Grid */
+@utility bg-animated-gradient {
+  background-image: linear-gradient(
+    130deg,
+    #090D18 0%,
+    #171F38 35%,
+    #252164 68%,
+    #102B48 100%
+  );
+  background-size: 220% 220%;
+  animation: nexora-gradient-shift 14s ease-in-out infinite;
+}
+
+@utility bg-animated-accent {
+  background-image: linear-gradient(
+    115deg,
+    #6655FF 0%,
+    #4F67FF 45%,
+    #38D9FF 100%
+  );
+  background-size: 200% 200%;
+  animation: nexora-gradient-shift 10s ease-in-out infinite;
+}
+
+@utility bg-nexora-grid {
+  background-image:
+    linear-gradient(to right, rgba(154, 168, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 168, 199, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Responsive Layout Helpers */
+@utility container-nexora {
+  width: 100%;
+  max-width: var(--nexora-container-max);
+  margin-inline: auto;
+  padding-inline: var(--nexora-gutter);
+}
+
+@utility section-nexora {
+  padding-block: var(--nexora-section-y);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Mobile & Desktop Refinements
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  body::before {
+    opacity: 0.85;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nexora-leading-normal: 1.7;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes nexora-ambient-drift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes nexora-ambient-counter-drift {
+  0% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-1.5%, -1.5%, 0) scale(1);
+  }
+}
+
+@keyframes nexora-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced-Motion Accessibility Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before,
+  body::after {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
